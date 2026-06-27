@@ -1,0 +1,64 @@
+.movie-section { margin-bottom: 48px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  position: relative;
+  padding-left: 16px;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 4px; bottom: 4px;
+  width: 4px;
+  background: var(--accent-purple);
+  border-radius: 2px;
+}
+
+.scroll-btns { display: flex; gap: 6px; }
+
+.scroll-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+
+.scroll-btn:hover { background: var(--accent-purple); color: white; border-color: var(--accent-purple); }
+
+.movies-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.movies-row::-webkit-scrollbar { display: none; }
+
+.movies-row .movie-card { flex: 0 0 180px; }
+
+.card-skeleton {
+  flex: 0 0 180px;
+  aspect-ratio: 2/3;
+  height: auto;
+}
+
+@media (max-width: 480px) {
+  .movies-row .movie-card { flex: 0 0 140px; }
+  .card-skeleton { flex: 0 0 140px; }
+}

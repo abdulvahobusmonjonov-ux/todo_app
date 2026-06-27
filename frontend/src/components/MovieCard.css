@@ -1,0 +1,112 @@
+.movie-card {
+  display: block;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.movie-card:hover { transform: translateY(-4px); }
+
+.card-poster {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 2/3;
+  background: var(--bg-card);
+}
+
+.card-poster img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.movie-card:hover .card-poster img { transform: scale(1.05); }
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.movie-card:hover .card-overlay { opacity: 1; }
+
+.play-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(4px);
+  border: 2px solid white;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+
+.play-btn:hover { background: var(--accent-purple); border-color: var(--accent-purple); }
+
+.badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.badge.new { background: var(--accent-red); color: white; }
+
+.card-rating {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 4px 8px;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.card-info { padding: 10px 2px 0; }
+
+.card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.dot { color: var(--text-muted); }
+
+.card-genres { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.genre-tag {
+  padding: 2px 8px;
+  background: rgba(124,77,255,0.15);
+  border: 1px solid rgba(124,77,255,0.25);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Large card */
+.movie-card.large .card-title { font-size: 1rem; }
